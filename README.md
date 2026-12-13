@@ -79,6 +79,11 @@ as the `apps/distrovroom` submodule, with `app.yml` at the root telling omnicli 
 subcommand, `omnicli distrovroom`, and nothing new goes on your PATH: `omnicli list` and
 `omnicli --help` are where you find it again, and `omnicli show distrovroom` is where its usage is.
 
+From this repo, `./install-omnicli-subcommand.sh` does the install for you
+(`--uninstall` removes it, `--dry-run` shows what it would do). Inside
+omnicli_apps it builds this checkout; in a clone of its own it needs `omnicli` on
+your PATH. Or use omnicli directly:
+
 ```sh
 omnicli list                   # distrovroom shows up with the other CLI apps
 omnicli show distrovroom       # what it does, its usage, its repo and status
@@ -88,5 +93,5 @@ omnicli uninstall distrovroom  # remove it
 ```
 
 Through omnicli the command is `omnicli distrovroom ...` (the standalone command is
-`distro-vroom`). `./install.sh` still installs `distro-vroom` on your PATH, if you
-want it on its own without omnicli.
+`distro-vroom`). `./install.sh` installs `distro-vroom` globally on your PATH, if you
+want it on its own without omnicli (`./install.sh --uninstall` removes it).
