@@ -70,3 +70,19 @@ Use `config show` to open the config in your editor (`$VISUAL` or `$EDITOR`), `c
 ## Other config
 
 - gitconfig
+
+## Install with omnicli
+
+This repo is also embedded in [omnicli_apps](https://github.com/sathish316/omnicli_apps)
+as the `apps/distrovroom` submodule. `app.yml` at the root tells omnicli how to install it
+(it is the same file the AgentApps Launchpad reads):
+
+```sh
+omnicli list                 # distrovroom shows up with the other CLI apps
+omnicli show distrovroom       # details: version, usage, build, where it installs
+omnicli install distrovroom    # build it and install ~/.local/bin/distro-vroom
+omnicli distrovroom --help     # run it through omnicli, args passed straight through
+omnicli uninstall distrovroom  # remove ~/.local/bin/distro-vroom
+```
+
+`./install.sh` still works on its own and installs the same command.
