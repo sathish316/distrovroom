@@ -14,7 +14,8 @@ usage:
   - "distro-vroom --help"
 
 # omnicli: `omnicli install distrovroom` runs install_build in this folder and
-# copies install_artifact to ~/.local/bin/<install_binary>.
+# copies install_artifact into omnicli's store (not on PATH). You then run it as
+# `omnicli distrovroom ...`; omnicli show prints the usage lines above that way.
 install_language: go
 install_build: [go, build, -o, bin/distro-vroom, .]
 install_artifact: bin/distro-vroom

@@ -74,15 +74,19 @@ Use `config show` to open the config in your editor (`$VISUAL` or `$EDITOR`), `c
 ## Install with omnicli
 
 This repo is also embedded in [omnicli_apps](https://github.com/sathish316/omnicli_apps)
-as the `apps/distrovroom` submodule. `app.yml` at the root tells omnicli how to install it
-(it is the same file the AgentApps Launchpad reads):
+as the `apps/distrovroom` submodule, with `app.yml` at the root telling omnicli how to build and run it
+(it is the same file the AgentApps Launchpad reads). Through omnicli, distrovroom becomes a
+subcommand, `omnicli distrovroom`, and nothing new goes on your PATH: `omnicli list` and
+`omnicli --help` are where you find it again, and `omnicli show distrovroom` is where its usage is.
 
 ```sh
-omnicli list                 # distrovroom shows up with the other CLI apps
-omnicli show distrovroom       # details: version, usage, build, where it installs
-omnicli install distrovroom    # build it and install ~/.local/bin/distro-vroom
-omnicli distrovroom --help     # run it through omnicli, args passed straight through
-omnicli uninstall distrovroom  # remove ~/.local/bin/distro-vroom
+omnicli list                   # distrovroom shows up with the other CLI apps
+omnicli show distrovroom       # what it does, its usage, its repo and status
+omnicli install distrovroom    # build it and add it as `omnicli distrovroom`
+omnicli distrovroom --help     # run it: every omnicli app is an omnicli subcommand
+omnicli uninstall distrovroom  # remove it
 ```
 
-`./install.sh` still works on its own and installs the same command.
+Through omnicli the command is `omnicli distrovroom ...` (the standalone command is
+`distro-vroom`). `./install.sh` still installs `distro-vroom` on your PATH, if you
+want it on its own without omnicli.
